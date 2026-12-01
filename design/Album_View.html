@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Album View — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col">
+    <!-- Contextual App Bar -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-line px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">Album View</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+      <!-- 1. Detail Header -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="rounded-xl overflow-hidden border border-line">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBms1rat8C8kWu_zuN6EimFETRfN8MKUGqc0Rax07nS62vDn0W4zTOYqXZG81fE4xYhSRHvh2UnlKKkJqcSM0dsORyw0yXwzbsug6j4HHn6bO1N40quYbFhJgPEVc9DuAvG_4tS5R_UQMgjwtYJ31uPKOckMRJvEbv84gULjA_FPP_LH99UVLMahgYoCo4R-ekECRL4DMy00kogjQDXObaVduG21D1UdQOeFrD2HSN9qZKSohVQnw" alt="Monsters album cover" class="w-full h-56 object-cover" data-stitch-original-src="1f3c85bfe4f5fbc9===../../images/album_monsters.jpg">
+        </div>
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink">Monsters</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-primary">The Midnight</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Save album" class="w-9 h-9 rounded-full bg-surface-2 border border-line text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            </button>
+            <button type="button" aria-label="Download album" class="w-9 h-9 rounded-full bg-surface-2 border border-line text-ink flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">download</span>
+            </button>
+            <button type="button" aria-label="Share album" class="w-9 h-9 rounded-full bg-surface-2 border border-line text-ink flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">share</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 divide-x divide-line bg-surface border border-line rounded-lg py-gutter-md text-center">
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">15</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Tracks</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">58 min</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Length</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">2020</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Year</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Carousel: More by The Midnight -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">More by The Midnight</h2>
+          <a href="#discography" data-design-text-token="label-md" class="text-label-md font-label text-primary hover:underline">See all</a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <article class="bg-surface border border-line rounded-md overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxoKycAFWZt3g2gv793nful6uv8W4wxDpHYhfrhBcr4p8HIctq4-BDjZzPhwtO_pTVps-IU6d1frcJTXBL8ypAG2I7Wdfp6RISgWa3E49h6cXsxquTWPV5keYhYK9yfL4Qao5yTa6MVqyLHgKVnI7p7GDSQP3AgvZ62HTI-mcCb00I04qc6pp6hrOOJVLywoBAhuC9RzCXG8oDMwGYqb_PCD1pPxzwtSvmyyfLonMkEzLShTxEeSKv4oxCm3w" alt="Endless Summer" class="w-full aspect-square object-cover" data-stitch-original-src="3ae865dd678c157b===../../images/album_endless_summer.jpg">
+            <div class="p-gutter-sm">
+              <p data-design-text-token="label-md" class="text-label-md font-label text-ink truncate">Endless Summer</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-ink-2 truncate">Album · 2016 · Remastered</p>
+            </div>
+          </article>
+          <article class="bg-surface border border-line rounded-md overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvDDouvbis59N9PiN9o_7urpb8LO_QDgrk1Uqmcxy9WStf1znCwarnSqtaDGexRG29Lr32ZZWrInq01JYJpnn8BZmPYRwSzCPErf2ZkRZi44D-aCtvCWlaJm4TlRsgioBXQ29yOXAOVwG8Y-gsBiGhhO4HambEbX5BBE2gSjzWRZK6r0vtEhtqYCnKHLz8BR_N9eiQyhg-gGPzGxXFlzAzy5gI9arS3IusQZ6De1kdKU8QQPaZma1jAmQXDKRR" alt="Days of Thunder" class="w-full aspect-square object-cover" data-stitch-original-src="dca4c7e468836399===../../images/album_days_of_thunder.jpg">
+            <div class="p-gutter-sm">
+              <p data-design-text-token="label-md" class="text-label-md font-label text-ink truncate">Days of Thunder</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-ink-2 truncate">EP · 2014 · Expanded</p>
+            </div>
+          </article>
+          <article class="bg-surface border border-line rounded-md overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvrRw9_gyUU8hc-87mt32Ol1h6VRn6w645e7oTMWMnI_Kyd3Jx3q8eYmO8d6u8TdpB_LWfEwkKWEON7X1vlOvdTCmSAz5PR6j0gH-o2h3ueExUHvAteg3Lz4UmP6Pg-3RoV0Bbm_LjHlmsR-8ZWUxd9BFvrbmDfQOBoIKpoaj_XzVle_WqCxcOh8K4sfJVboniNMTprPhxFkxS4aNywlFtvOJ0o8hFvcndH75YplMJEDo" alt="Kids" class="w-full aspect-square object-cover" data-stitch-original-src="051ad02f94018e02===../../images/album_kids.jpg">
+            <div class="p-gutter-sm">
+              <p data-design-text-token="label-md" class="text-label-md font-label text-ink truncate">Kids</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-ink-2 truncate">Album · 2018 · Deluxe</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Media Player -->
+      <section class="rounded-xl bg-surface border border-line p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBms1rat8C8kWu_zuN6EimFETRfN8MKUGqc0Rax07nS62vDn0W4zTOYqXZG81fE4xYhSRHvh2UnlKKkJqcSM0dsORyw0yXwzbsug6j4HHn6bO1N40quYbFhJgPEVc9DuAvG_4tS5R_UQMgjwtYJ31uPKOckMRJvEbv84gULjA_FPP_LH99UVLMahgYoCo4R-ekECRL4DMy00kogjQDXObaVduG21D1UdQOeFrD2HSN9qZKSohVQnw" alt="Deep Blue" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="1f3c85bfe4f5fbc9===../../images/album_monsters.jpg">
+          <div class="min-w-0 flex-1">
+            <span data-design-text-token="label-sm" class="text-label-sm font-label text-primary uppercase">Now Playing</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink truncate">Deep Blue</h3>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">The Midnight</p>
+          </div>
+          <button type="button" aria-label="Favorite track" class="text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
+            <div class="w-2/5 h-full bg-primary rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-ink-2 tabular-nums">
+            <span data-design-text-token="body-sm">2:15</span>
+            <span data-design-text-token="body-sm">-3:48</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-gutter-sm">
+          <button type="button" aria-label="Shuffle" class="text-ink-2 hover:text-ink"><span class="material-symbols-outlined text-[22px]">shuffle</span></button>
+          <button type="button" aria-label="Previous" class="text-ink hover:text-primary"><span class="material-symbols-outlined text-[28px]">skip_previous</span></button>
+          <button type="button" aria-label="Pause" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span></button>
+          <button type="button" aria-label="Next" class="text-ink hover:text-primary"><span class="material-symbols-outlined text-[28px]">skip_next</span></button>
+          <button type="button" aria-label="Repeat" class="text-primary"><span class="material-symbols-outlined text-[22px]">repeat</span></button>
+        </div>
+      </section>
+
+      <!-- 4. Track List (8 rows) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Track List</h2>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 text-label-sm font-label tabular-nums">15</span>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-primary">
+            <span class="material-symbols-outlined text-[16px]">shuffle</span>
+            <span data-design-text-token="label-md" class="text-label-md font-label">Shuffle</span>
+          </button>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">1</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Straight to the Light</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 3:42 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Straight to the Light" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">2</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Dance with Somebody</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 4:10 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Dance with Somebody" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">3</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Sequoia</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 1:04 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Sequoia" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">4</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Waterfalls</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight, Connie Talbot · 3:56 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Waterfalls" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">5</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Lost Boy</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 4:45 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Lost Boy" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">6</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Jason</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight, Nikki Flores · 5:08 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Jason" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">7</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Monsters</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 4:19 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Monsters" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface border border-line">
+            <span data-design-text-token="label-md" class="w-6 text-center text-label-md font-label text-ink-2 tabular-nums">8</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Prom Night</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate tabular-nums">The Midnight · 4:52 · 1,411 kbps</p>
+            </div>
+            <button type="button" aria-label="Play Prom Night" class="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5. Property List: Album Details -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Album Details</h2>
+        <dl class="bg-surface border border-line rounded-lg divide-y divide-line">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="body-sm" class="text-body-sm text-ink-2">Released</dt>
+            <dd data-design-text-token="label-md" class="text-label-md font-label text-ink">July 10, 2020</dd>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="body-sm" class="text-body-sm text-ink-2">Label</dt>
+            <dd data-design-text-token="label-md" class="text-label-md font-label text-ink">Counter Records</dd>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="body-sm" class="text-body-sm text-ink-2">Format</dt>
+            <dd data-design-text-token="label-md" class="text-label-md font-label text-ink">Lossless FLAC</dd>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="body-sm" class="text-body-sm text-ink-2">Credits</dt>
+            <dd data-design-text-token="label-md" class="text-label-md font-label text-ink">Tyler Lyle, Tim McEwan</dd>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <dt data-design-text-token="body-sm" class="text-body-sm text-ink-2">Copyright</dt>
+            <dd data-design-text-token="label-md" class="text-label-md font-label text-ink">2020 The Midnight</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary Navigation" class="sticky bottom-0 mt-auto w-full z-30 bg-surface border-t border-line px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Home</span>
+      </a>
+      <a href="#search" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Search</span>
+      </a>
+      <a href="#premium" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Premium</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">library_music</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Library</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

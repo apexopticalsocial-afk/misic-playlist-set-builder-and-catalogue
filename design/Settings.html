@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col">
+    <!-- App Bar (iOS large title style) -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-line px-page-margin py-gutter-md flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink">Settings</h1>
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+      <!-- 1. Detail Header (no image, no counts, no action) -->
+      <section class="bg-surface border border-line rounded-xl p-gutter-lg">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Alex Chen</h2>
+        <p data-design-text-token="body-md" class="text-body-md text-primary mt-gutter-xs">SoundWave Premium Individual ($10.99/month)</p>
+      </section>
+
+      <!-- 2. Downloaded Playlists (8 rows with switch) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Downloaded Playlists</h2>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 text-label-sm font-label tabular-nums">8</span>
+          </div>
+          <a href="#manage-downloads" data-design-text-token="label-md" class="text-label-md font-label text-primary hover:underline">Manage</a>
+        </div>
+
+        <ul class="bg-surface border border-line rounded-xl divide-y divide-line">
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Midnight Synthwave Drive</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">The Midnight, Gunship, FM-84</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Lo-Fi Study Beats</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">ChilledCow, Nujabes, Idealism</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Indie Pop Essentials</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Bleachers, Phoebe Bridgers, Clairo</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Late Night Retro</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Kavinsky, Timecop1983, The Midnight</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-ink-2 shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Coffee Shop Instrumental</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Jazzhop, Lofi Hip Hop Radio</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Summer Sunset Pop</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Dua Lipa, LANY, Bleachers</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-ink-2 shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Dream Pop Twilight</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Beach House, Cigarettes After Sex</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">download</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Neon Arcade</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Gunship, Carpenter Brut, Perturbator</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Settings Group: Playback -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="text-label-md font-label text-ink-2 uppercase px-1">Playback</h2>
+        <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="bg-surface border border-line rounded-xl divide-y divide-line">
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">high_quality</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Streaming Quality</p>
+                <span data-design-text-token="label-md" class="text-label-md font-label text-primary">Very High</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Stream at up to 320 kbps AAC</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">equalizer</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Equalizer</p>
+                <span data-design-text-token="label-md" class="text-label-md font-label text-primary">Synthwave Boost</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Custom 10-band audio shaping</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">compare_arrows</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Crossfade</p>
+                <span data-design-text-token="label-md" class="text-label-md font-label text-primary tabular-nums">3 seconds</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Smooth transition between tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3b. Settings Group: Storage -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="text-label-md font-label text-ink-2 uppercase px-1">Storage</h2>
+        <ul class="bg-surface border border-line rounded-xl divide-y divide-line">
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">wifi</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Download over Wi-Fi Only</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Prevent cellular data usage for offline sync</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">auto_awesome</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Smart Downloads</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Automatically download liked Indie Pop tracks</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+          <li class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0">volume_up</span>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Audio Normalization</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Set a consistent volume level across tracks</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-5 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary Navigation" class="sticky bottom-0 mt-auto w-full z-30 bg-surface border-t border-line px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Home</span>
+      </a>
+      <a href="#search" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Search</span>
+      </a>
+      <a href="#premium" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Premium</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">library_music</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Library</span>
+      </a>
+      <a href="#settings" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

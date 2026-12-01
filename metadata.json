@@ -1,0 +1,6 @@
+{
+  "name": "SoundWave",
+  "description": "High-fidelity music streaming application with curated Indie Pop, Lo-Fi Beats, and Synthwave discovery, album playback, custom playlists, and offline library management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

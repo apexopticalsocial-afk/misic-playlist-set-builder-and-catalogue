@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-page-margin py-gutter-xl relative overflow-hidden">
+    <!-- Atmospheric Top Artwork Backdrop -->
+    <div class="relative rounded-xl overflow-hidden border border-line bg-surface mb-gutter-xl">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqiZMeUEvTO_HmknojszfaEtypEiBfuKyAWzPr4dcHw3wKMTFj0Pnytwu4AVrR9RcYM-mF53DWUSx124pfw8W-RMOVMMoif5Xo__0H23wp7EsDl9PXIIWRtELZ7ZKHEMsd7I8uysMwyCc6kHoyV_GxrKGJMe7m2PSBDBG57HP7Nj-lkoB2blTRbPkrC5LCc5-nbHkCjY3oFs2zkSyt8YgQ0F7OdGva17wyLzXdaqddbN2MDO4v0QBe4dMi" alt="SoundWave live concert atmosphere" class="w-full h-48 object-cover" data-stitch-original-src="306dcc42be34f9a2===../../images/hero_midnight_tour.jpg">
+      <div class="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"></div>
+      <div class="absolute bottom-4 left-4 right-4 flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">SoundWave</span>
+      </div>
+    </div>
+
+    <!-- Auth Form -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-xl">
+      <header class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-ink text-balance">Welcome to SoundWave</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-ink-2 text-pretty">Sign in to sync your Indie Pop, Lo-Fi Beats, and Synthwave playlists</p>
+      </header>
+
+      <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="email" data-design-text-token="label-md" class="text-label-md font-label text-ink-2">Email address</label>
+          <input id="email" type="email" value="alex.chen@soundwave.fm" placeholder="you@domain.com" class="w-full rounded-md bg-surface-2 border border-line px-gutter-lg py-gutter-md text-body-md text-ink placeholder:text-ink-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="password" data-design-text-token="label-md" class="text-label-md font-label text-ink-2">Password</label>
+            <a href="#forgot" data-design-text-token="label-md" class="text-label-md font-label text-primary hover:underline">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <input id="password" type="password" value="••••••••••••" placeholder="Enter your password" class="w-full rounded-md bg-surface-2 border border-line pl-gutter-lg pr-11 py-gutter-md text-body-md text-ink placeholder:text-ink-2 focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="button" aria-label="Toggle password visibility" onclick="const p=document.getElementById(&#39;password&#39;); p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-2 hover:text-ink">
+              <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Sign In</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary-soft text-on-primary-soft border border-line font-label hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Create Account</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-line"></div>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label text-ink-2 uppercase">Or continue with</span>
+        <div class="h-px flex-1 bg-line"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <button type="button" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-lg rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">passkey</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Apple</span>
+        </button>
+        <button type="button" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-lg rounded-full bg-surface border border-line text-ink hover:bg-surface-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Google</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="pt-gutter-xl text-center">
+      <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Lossless audio · Offline sync across all devices</p>
+    </footer>
+  </div>
+
+
+</body></html>

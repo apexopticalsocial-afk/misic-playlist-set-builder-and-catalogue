@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col">
+    <!-- Top Nav Bar -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-line px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">SoundWave</span>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label">
+          <span data-design-text-token="label-md" class="text-label-md font-label">Upgrade Now</span>
+        </button>
+      </div>
+      <nav aria-label="Marketing navigation" class="flex items-center gap-gutter-lg overflow-x-auto">
+        <a href="#discover" data-design-text-token="label-md" class="text-label-md font-label text-ink-2 hover:text-ink whitespace-nowrap">Discover</a>
+        <a href="#library" data-design-text-token="label-md" class="text-label-md font-label text-ink-2 hover:text-ink whitespace-nowrap">Library</a>
+        <a href="#search" data-design-text-token="label-md" class="text-label-md font-label text-ink-2 hover:text-ink whitespace-nowrap">Search</a>
+        <a href="#premium" data-design-text-token="label-md" class="text-label-md font-label text-primary whitespace-nowrap">Premium</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+      <!-- 1. Banner (non-dismissible) -->
+      <section class="rounded-lg bg-inverse border border-primary/40 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">info</span>
+          <div class="flex-1">
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-inverse">Current Plan Active</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">You are currently on the SoundWave Premium Individual ($10.99/month) plan. Switch to Duo or Family anytime.</p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft border border-line">
+            <span data-design-text-token="label-md" class="text-label-md font-label">View billing details</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Hero -->
+      <section class="flex flex-col gap-gutter-md py-gutter-sm">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-ink text-balance">Unlock Unlimited Ad-Free Streaming</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-ink-2 text-pretty">Listen to Indie Pop, Lo-Fi Beats, and Synthwave in lossless audio with offline downloads.</p>
+        <div>
+          <a href="#plans" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Compare Plans</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Feature Highlights -->
+      <section class="flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Why Go Premium</h2>
+          <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">Take your SoundWave experience to the next level</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-lg rounded-lg bg-surface border border-line flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-primary shrink-0">block</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-ink">Zero Ads Ever</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">Enjoy uninterrupted playback across all your favorite playlists and albums without commercial breaks.</p>
+            </div>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-surface border border-line flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-secondary shrink-0">spatial_audio_off</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-ink">Lossless Audio</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">Stream tracks in high-fidelity sound quality that brings out every detail in your music.</p>
+            </div>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-surface border border-line flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-success shrink-0">download_for_offline</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-ink">Unlimited Offline Mode</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">Download up to 64 GB of music to keep listening even when you have no cellular service.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pricing Tiers -->
+      <section id="plans" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-center">
+          <div role="tablist" aria-label="Billing interval" class="inline-flex p-gutter-xs rounded-full bg-surface-2 border border-line gap-gutter-xs">
+            <button role="tab" aria-selected="true" type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-md" class="text-label-md font-label">Monthly</span>
+            </button>
+            <button role="tab" aria-selected="false" type="button" class="px-gutter-lg py-gutter-xs rounded-full text-ink-2 font-label">
+              <span data-design-text-token="label-md" class="text-label-md font-label">Annual (Save 20%)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Individual -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">Individual</h3>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary text-label-sm font-label">Active</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink tabular-nums">$10.99</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">/mo</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">billed monthly</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-ink-2">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Ad-free music</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Offline downloads (14.2 GB used)</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Lossless audio</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>1 account</span></li>
+            </ul>
+            <button type="button" class="w-full py-gutter-sm px-gutter-lg rounded-full bg-primary-soft text-on-primary-soft border border-line font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Current Plan</span>
+            </button>
+          </article>
+
+          <!-- Duo -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">Duo</h3>
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink tabular-nums">$14.99</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">/mo</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">billed monthly</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-ink-2">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>2 Premium accounts</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Duo Mix playlist</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Offline downloads</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Lossless audio</span></li>
+            </ul>
+            <button type="button" class="w-full py-gutter-sm px-gutter-lg rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Choose Duo</span>
+            </button>
+          </article>
+
+          <!-- Family -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-line rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">Family</h3>
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink tabular-nums">$16.99</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">/mo</span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">billed monthly</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-ink-2">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Up to 6 accounts</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Family Mix</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Explicit content filter [Parental control]</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[16px] text-success">check</span><span>Offline downloads</span></li>
+            </ul>
+            <button type="button" class="w-full py-gutter-sm px-gutter-lg rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Choose Family</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Accordion: FAQ (all closed) -->
+      <section id="faq" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Frequently Asked Questions</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <details class="rounded-lg bg-surface border border-line p-gutter-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-ink">Can I cancel my subscription at any time?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-2">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-sm">Yes, you can cancel your SoundWave Premium subscription at any time through your account settings. Your benefits will continue until the end of your current billing cycle.</p>
+          </details>
+          <details class="rounded-lg bg-surface border border-line p-gutter-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-ink">How does offline downloading work?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-2">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-sm">You can download your favorite albums, playlists, and podcasts directly to your device for offline listening. You currently have 14.2 GB of 64 GB used.</p>
+          </details>
+          <details class="rounded-lg bg-surface border border-line p-gutter-md group">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-ink">Can I switch between plans later?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-2">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-sm">You can upgrade, downgrade, or switch between Individual, Duo, and Family plans whenever you like. Price adjustments will be prorated automatically.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 6. Closing CTA -->
+      <section class="rounded-xl bg-surface border border-line p-gutter-xl flex flex-col gap-gutter-md text-center">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Ready to upgrade your sound?</h2>
+        <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">No credit card required to explore plans. Cancel anytime.</p>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-full bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Get Started Now</span>
+          </button>
+          <a href="#faq" class="w-full py-gutter-sm px-gutter-lg rounded-full bg-surface-2 text-ink border border-line font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">View FAQ</span>
+          </a>
+        </div>
+        <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">alex.chen@soundwave.fm</p>
+      </section>
+
+      <!-- 7. Footer -->
+      <footer class="border-t border-line pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="text-label-md font-label text-ink">Company</h3>
+            <a href="#about" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">About</a>
+            <a href="#careers" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">Careers</a>
+            <a href="#press" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">Press</a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="text-label-md font-label text-ink">Support</h3>
+            <a href="#help" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">Help Center</a>
+            <a href="#terms" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">Terms</a>
+            <a href="#privacy" data-design-text-token="body-sm" class="text-body-sm text-ink-2 hover:text-ink">Privacy</a>
+          </div>
+        </div>
+        <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">2026 SoundWave Inc. All rights reserved.</p>
+      </footer>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary Navigation" class="sticky bottom-0 mt-auto w-full z-30 bg-surface border-t border-line px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Home</span>
+      </a>
+      <a href="#search" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Search</span>
+      </a>
+      <a href="#premium" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Premium</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">library_music</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Library</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

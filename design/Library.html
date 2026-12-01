@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col">
+    <!-- App Bar (iOS large title style) -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-line px-page-margin py-gutter-md flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink">Library</h1>
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+      <!-- 1. Detail Header -->
+      <section class="flex flex-col gap-gutter-md bg-surface border border-line rounded-xl p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrwR5VtV5YOApg_jNXQ1TL4OhZzacfLAmmjCudKiYFKSXicTz8ugN32m6dgydDSgjeyLsnyKnopg4b7xdZfFwAeSc-3b6swNwDSw3EJk2MIebXc5px36N-0_lzHK56KcnZM-4i_HQHAeibs8WI9XdHTwgdFV4R6B5wyAoPx-irpx4FWhFGdw5DWDLCzdnWQcv9rEX7-eI6qfik4bewWc8DQCYVarhRm8kiUr6MBQEG5UaQozgULxvUsg" alt="Alex Chen" class="w-16 h-16 rounded-full object-cover border-2 border-primary" data-stitch-original-src="f7fa4a46fb0ca257===../../images/avatar_alex_chen.jpg">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Alex Chen</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-primary">SoundWave Premium Individual</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Settings" class="w-8 h-8 rounded-full bg-surface-2 text-ink flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+            <button type="button" aria-label="Share profile" class="w-8 h-8 rounded-full bg-surface-2 text-ink flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">share</span></button>
+            <button type="button" aria-label="Cast" class="w-8 h-8 rounded-full bg-surface-2 text-ink flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">cast</span></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 divide-x divide-line pt-gutter-sm border-t border-line text-center">
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">42</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Playlists</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">186</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Artists</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">1,420</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Tracks</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Stat Tiles (separated by dividers only) -->
+      <section class="grid grid-cols-3 divide-x divide-line bg-surface border border-line rounded-lg py-gutter-md">
+        <div class="px-gutter-sm flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="text-label-sm font-label text-ink-2">Weekly Streaming</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">18h 45m</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-success tabular-nums">+2.5h vs last wk</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-ink-2">of 20h goal</span>
+        </div>
+        <div class="px-gutter-sm flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="text-label-sm font-label text-ink-2">Offline Storage</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-ink tabular-nums">14.2 GB</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-primary tabular-nums">22% of 64 GB</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-ink-2">50 GB free</span>
+        </div>
+        <div class="px-gutter-sm flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="text-label-sm font-label text-ink-2">Top Artist</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-ink truncate">The Midnight</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-secondary tabular-nums">#1 this month</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-ink-2 tabular-nums">34 hrs played</span>
+        </div>
+      </section>
+
+      <!-- 3. Saved Playlists (no separators) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Saved Playlists</h2>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 text-label-sm font-label tabular-nums">42</span>
+          </div>
+          <a href="#playlists" data-design-text-token="label-md" class="text-label-md font-label text-primary hover:underline">See all</a>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT78lAsAvTuuWNmvoHN4oZrYGmv3ijfCzj-grcF2swOossWofzgBHJwThgHUteWWLdhkoa1Vwdtm-Ze5GrMge6umUAuTzj43atTLgAoYSbn15QXk9-WjfbuCuYg48U1b5k26iFb92t6xs5cf1OPG6oI3fZvrEkv8wckQL6Eo7OntDOK5eVT4f_tgg7Txut7ElkdiN-aQme0PRvVMBA-6sKy5QQAyUervyn18zuhCkJYnM6uF6l88qWqFtt0g" alt="Late Night Lo-Fi Study" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="9abc5746a2504d2b===../../images/playlist_lofi_study.jpg">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Late Night Lo-Fi Study</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Created by Alex Chen · 64 tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-WO5gSGtFMupjXnlkkDqzpoHxoQVtjZiNrq0-TmsIT6XBOv9_dQPcvOwsjcl7kbQdA6Oz6alYGR6EQyERzwSKzS40iArr_srhJ4o2LqHqQp86V5nfQQ2j3hi6Lb9z6g6Iw5EU-I0vhO5Cqx0lpx5gCCft6YiqO5dwH8kIb_vYzsXKmY1a6JQ-8x_rz_X0XrBUqZC-QMvdBRdOWuAqlnRyQaevsSdvqWbkcMXy67nOY9uHn3oWrXgX2JgnOT_6-Q" alt="Synthwave Drive 2026" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="53757c2c6095b053===../../images/playlist_synthwave_run.jpg">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Synthwave Drive 2026</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Created by Alex Chen · 45 tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkkmN7c8Iz7I6v8SZTl1WHLZyysvqMqCv7LAeEpgOkoOICpLI0NPbWIiD8iF9wSHIyUlJ555DHNKKgTNDGPWWP7PpDMg_SCBjP7cvEYQIN8n9mJEdhoPnhXhiRA9bKPVlqFwCswlhQImrBY7MjhGotCzlYt_68brVvPVcjgnqWTO0wc9m8qCuioiTv3PHSA3UefV7U4SroPO-JrxI5Qg3Hy4nXc4GZWbxwyPyxoBUaaZP7G0BYWbWQZD0" alt="Indie Pop Essentials" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="b3f95c7cf0de9e89===../../images/playlist_indie_pop.jpg">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Indie Pop Essentials</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Created by Alex Chen · 82 tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvrRw9_gyUU8hc-87mt32Ol1h6VRn6w645e7oTMWMnI_Kyd3Jx3q8eYmO8d6u8TdpB_LWfEwkKWEON7X1vlOvdTCmSAz5PR6j0gH-o2h3ueExUHvAteg3Lz4UmP6Pg-3RoV0Bbm_LjHlmsR-8ZWUxd9BFvrbmDfQOBoIKpoaj_XzVle_WqCxcOh8K4sfJVboniNMTprPhxFkxS4aNywlFtvOJ0o8hFvcndH75YplMJEDo" alt="Rainy Window Beats" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="051ad02f94018e02===../../images/album_kids.jpg">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Rainy Window Beats</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Created by SoundWave Editors · 50 tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxoKycAFWZt3g2gv793nful6uv8W4wxDpHYhfrhBcr4p8HIctq4-BDjZzPhwtO_pTVps-IU6d1frcJTXBL8ypAG2I7Wdfp6RISgWa3E49h6cXsxquTWPV5keYhYK9yfL4Qao5yTa6MVqyLHgKVnI7p7GDSQP3AgvZ62HTI-mcCb00I04qc6pp6hrOOJVLywoBAhuC9RzCXG8oDMwGYqb_PCD1pPxzwtSvmyyfLonMkEzLShTxEeSKv4oxCm3w" alt="Neon Horizon Sessions" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="3ae865dd678c157b===../../images/album_endless_summer.jpg">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Neon Horizon Sessions</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Created by Alex Chen · 30 tracks</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-ink-2">chevron_right</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Connected Social Accounts (no separators) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Connected Social Accounts</h2>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-2 text-ink-2 text-label-sm font-label tabular-nums">3</span>
+          </div>
+          <a href="#manage" data-design-text-token="label-md" class="text-label-md font-label text-primary hover:underline">Manage</a>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <div class="w-11 h-11 rounded-sm bg-primary-soft text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">cloud_sync</span></div>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Spotify Import</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Imported 38 playlists on Nov 15, 2024</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-ink-2">open_in_new</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <div class="w-11 h-11 rounded-sm bg-primary-soft text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">forum</span></div>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Discord Rich Presence</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Displaying currently playing track to friends</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-ink-2">open_in_new</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <div class="w-11 h-11 rounded-sm bg-primary-soft text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">equalizer</span></div>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Last.fm Scrobbler</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Scrobbling to user alexchen_beats</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-ink-2">open_in_new</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <div class="w-11 h-11 rounded-sm bg-primary-soft text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">library_add_check</span></div>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Apple Music Library</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Synced 14 purchase matches</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-ink-2">open_in_new</span>
+          </li>
+          <li class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface">
+            <div class="w-11 h-11 rounded-sm bg-primary-soft text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">share</span></div>
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink truncate">Instagram Bio Link</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 truncate">Sharing current top track sticker</p>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-ink-2">open_in_new</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5. Activity Timeline (dot marker only) -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Artist Updates</h2>
+        <ol class="flex flex-col gap-gutter-md border-l border-line ml-2 pl-gutter-lg">
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <p data-design-text-token="body-md" class="text-body-md text-ink"><span class="font-semibold">The Midnight</span> released new album · <span class="text-primary">Monsters (Deluxe Edition)</span></p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">3d ago</span>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-secondary"></span>
+            <p data-design-text-token="body-md" class="text-body-md text-ink"><span class="font-semibold">Gunship</span> added new track · <span class="text-primary">Monster in Paradise (feat. Dave Lombardo)</span></p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">5d ago</span>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+            <p data-design-text-token="body-md" class="text-body-md text-ink"><span class="font-semibold">Chvrches</span> announced tour · <span class="text-primary">North American Fall Dates</span></p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-ink-2">1w ago</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary Navigation" class="sticky bottom-0 mt-auto w-full z-30 bg-surface border-t border-line px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Home</span>
+      </a>
+      <a href="#search" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Search</span>
+      </a>
+      <a href="#premium" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Premium</span>
+      </a>
+      <a href="#library" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">library_music</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Library</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

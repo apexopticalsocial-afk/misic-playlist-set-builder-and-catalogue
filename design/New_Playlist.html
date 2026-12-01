@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Playlist — SoundWave</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="513afb95e14e505d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9D79FF',
+        'on-primary': '#17102A',
+        'primary-soft': '#2C2249',
+        'on-primary-soft': '#F8F7FA',
+        'secondary': '#F356DA',
+        'on-secondary': '#17102A',
+        'tertiary': '#BDC45B',
+        'on-tertiary': '#17102A',
+        'background': '#060606',
+        'on-background': '#F8F7FA',
+        'surface': '#1A191B',
+        'on-surface': '#F8F7FA',
+        'surface-2': '#212023',
+        'on-surface-2': '#F8F7FA',
+        'ink': '#F8F7FA',
+        'ink-2': '#AEADB1',
+        'line': '#2A292D',
+        'inverse': '#271E44',
+        'on-inverse': '#F8F7FA',
+        'success': '#61DF84',
+        'on-success': '#060606',
+        'warning': '#FFC047',
+        'on-warning': '#060606',
+        'danger': '#FF676F',
+        'on-danger': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col">
+    <!-- App Bar -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-line px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-ink">New Playlist</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-2 text-ink border border-line">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+      <!-- Cover preview + Form -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md p-gutter-lg rounded-xl bg-surface border border-line">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-WO5gSGtFMupjXnlkkDqzpoHxoQVtjZiNrq0-TmsIT6XBOv9_dQPcvOwsjcl7kbQdA6Oz6alYGR6EQyERzwSKzS40iArr_srhJ4o2LqHqQp86V5nfQQ2j3hi6Lb9z6g6Iw5EU-I0vhO5Cqx0lpx5gCCft6YiqO5dwH8kIb_vYzsXKmY1a6JQ-8x_rz_X0XrBUqZC-QMvdBRdOWuAqlnRyQaevsSdvqWbkcMXy67nOY9uHn3oWrXgX2JgnOT_6-Q" alt="Playlist cover preview" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="53757c2c6095b053===../../images/playlist_synthwave_run.jpg">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">New Playlist</h1>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2 mt-gutter-xs">Custom cover art · Ready to curate</p>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-lg bg-surface border border-line rounded-xl p-gutter-lg" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="playlist-title" data-design-text-token="label-md" class="text-label-md font-label text-ink">Playlist Title</label>
+            <input id="playlist-title" type="text" value="Synthwave Late Night Drive" class="w-full rounded-md bg-surface-2 border border-line px-gutter-md py-gutter-md text-body-md text-ink focus:border-primary focus:ring-1 focus:ring-primary">
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Give your playlist a memorable name</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="playlist-desc" data-design-text-token="label-md" class="text-label-md font-label text-ink">Description</label>
+            <textarea id="playlist-desc" rows="3" class="w-full rounded-md bg-surface-2 border border-line px-gutter-md py-gutter-md text-body-md text-ink focus:border-primary focus:ring-1 focus:ring-primary">Melancholic beats and neon synths for the midnight commute</textarea>
+            <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Optional details about the mood or genre</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-line">
+            <div>
+              <p data-design-text-token="title-md" class="font-body text-title-md text-ink">Public Playlist</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-ink-2">Allow friends to discover and follow</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-surface-2 border border-line rounded-full peer peer-checked:bg-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-ink after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Action Bar (sits in the flow) -->
+      <section class="bg-surface border border-line rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm text-ink-2">
+            <span class="material-symbols-outlined text-[20px] text-primary">music_note</span>
+            <span data-design-text-token="body-md" class="text-body-md text-ink-2 tabular-nums">0 tracks</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary text-label-sm font-label">Draft</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" class="py-gutter-md px-gutter-lg rounded-full bg-surface-2 text-ink border border-line font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Cancel</span>
+          </button>
+          <button type="button" class="py-gutter-md px-gutter-lg rounded-full bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Create Playlist</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary Navigation" class="sticky bottom-0 mt-auto w-full z-30 bg-surface border-t border-line px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Home</span>
+      </a>
+      <a href="#search" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Search</span>
+      </a>
+      <a href="#premium" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Premium</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">library_music</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Library</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-ink-2 hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm font-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

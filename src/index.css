@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #9D79FF;
+  --color-on-primary: #17102A;
+  --color-primary-soft: #2C2249;
+  --color-on-primary-soft: #F8F7FA;
+  --color-secondary: #F356DA;
+  --color-on-secondary: #17102A;
+  --color-tertiary: #BDC45B;
+  --color-on-tertiary: #17102A;
+  --color-background: #060606;
+  --color-on-background: #F8F7FA;
+  --color-surface: #1A191B;
+  --color-on-surface: #F8F7FA;
+  --color-surface-2: #212023;
+  --color-on-surface-2: #F8F7FA;
+  --color-ink: #F8F7FA;
+  --color-ink-2: #AEADB1;
+  --color-line: #2A292D;
+  --color-inverse: #271E44;
+  --color-on-inverse: #F8F7FA;
+  --color-success: #61DF84;
+  --color-on-success: #060606;
+  --color-warning: #FFC047;
+  --color-on-warning: #060606;
+  --color-danger: #FF676F;
+  --color-on-danger: #060606;
+
+  --font-display: "Archivo", sans-serif;
+  --font-headline: "Archivo", sans-serif;
+  --font-title: "Archivo", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 28px;
+  --spacing-page-margin: 16px;
+}
+
+@layer base {
+  html, body {
+    background-color: #060606;
+    color: #F8F7FA;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.005em;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060606;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A292D;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F3D45;
+  }
+}
+
+/* Hide horizontal scrollbar on touch carousels while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
